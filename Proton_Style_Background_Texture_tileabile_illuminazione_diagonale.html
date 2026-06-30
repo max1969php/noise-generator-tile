@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Proton Background</title>
+
+<style>
+:root{
+
+    /* ===========================
+       PARAMETRI PRINCIPALI
+       =========================== */
+
+    /* Intensità della parte illuminata */
+    --light-opacity: 0.30;
+
+    /* Intensità della parte scura */
+    --dark-opacity: 0.45;
+
+    /* Diffusione della luce
+       valori consigliati:
+       80% = molto concentrata
+       120% = media
+       180% = molto diffusa
+    */
+    --light-size: 170%;
+
+    /* Posizione della sorgente luminosa */
+    --light-x: 100%;
+    --light-y: 0%;
+
+    /* Colore della luce */
+    --light-color: 255,255,255;
+
+    /* Colore dell'ombra */
+    --dark-color: 0,0,0;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    margin:0;
+    overflow:hidden;
+}
+
+body{
+
+    background-image:
+
+        radial-gradient(
+            circle at var(--light-x) var(--light-y),
+
+            rgba(var(--light-color),var(--light-opacity)) 0%,
+
+            rgba(var(--light-color),0.18) 25%,
+
+            rgba(var(--light-color),0.08) 45%,
+
+            rgba(0,0,0,0) var(--light-size)
+        ),
+
+        linear-gradient(
+            45deg,
+            rgba(var(--dark-color),var(--dark-opacity)) 0%,
+            rgba(0,0,0,0) 100%
+        ),
+
+        url("TILE_PROTON_STYLE.png");
+
+    background-repeat:
+        no-repeat,
+        no-repeat,
+        repeat;
+
+    background-size:
+        cover,
+        cover,
+        512px 512px;
+
+    background-position:
+        center,
+        center,
+        top left;
+
+    color:white;
+    font-family:Segoe UI,Arial,sans-serif;
+}
+
+.demo{
+    padding:60px;
+}
+
+h1{
+    font-weight:300;
+    letter-spacing:1px;
+}
+
+p{
+    max-width:700px;
+    opacity:.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="demo">
+    <h1>Proton Style Background</h1>
+
+    <p>
+        Texture tileabile + illuminazione diagonale.
+    </p>
+</div>
+
+</body>
+</html>
